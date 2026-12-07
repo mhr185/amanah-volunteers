@@ -8,6 +8,8 @@ app/vikunja-*
 app/*.db
 app/files/
 app/config.yml
+app/*.db-*
+LICENSE
 
 # Secrets
 .env
