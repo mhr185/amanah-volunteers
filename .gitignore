@@ -1,0 +1,28 @@
+# Vikunja binary and downloads
+app/vikunja
+app/vikunja-*
+*.zip
+*.zip.sig
+
+# Local app data
+app/*.db
+app/files/
+app/config.yml
+
+# Secrets
+.env
+*.env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!example.tfvars
+
+# OS and editor
+.DS_Store
+.vscode/
+*.swp
