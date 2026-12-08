@@ -1,5 +1,5 @@
 # Vikunja binary and downloads
-app/vikunja/vikunja
+app/vikunja
 app/vikunja-*
 *.zip
 *.zip.sig
@@ -29,5 +29,5 @@ crash.log
 .vscode/
 *.swp
 
-node_modules/
+app/frontend/node_modules/
 
