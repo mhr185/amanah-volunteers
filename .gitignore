@@ -1,14 +1,14 @@
 # Vikunja binary and downloads
-app/vikunja
+app/vikunja/vikunja
 app/vikunja-*
 *.zip
 *.zip.sig
 
 # Local app data
-app/*.db
+app/vikunja/*.db
 app/files/
 app/config.yml
-app/*.db-*
+app/vikunja/*.db-*
 LICENSE
 
 # Secrets
@@ -28,3 +28,6 @@ crash.log
 .DS_Store
 .vscode/
 *.swp
+
+node_modules/
+
