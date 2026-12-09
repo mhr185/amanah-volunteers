@@ -31,7 +31,7 @@ RUN export PATH=$PATH:$GOPATH/bin && \
     (cd build && mage release:xgo vikunja "${TARGETOS}/${TARGETARCH}/${TARGETVARIANT}")
 
 RUN mkdir -p /tmp && chmod 1777 /tmp && \
-    mkdir -p /files && chmod 1777 /files
+    mkdir -p /files 
 
 #  ┬─┐┬ ┐┌┐┐┌┐┐┬─┐┬─┐
 #  │┬┘│ │││││││├─ │┬┘
