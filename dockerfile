@@ -50,7 +50,6 @@ COPY --from=apibuilder --chown=1000:1000 --chmod=700 /files /app/vikunja/files
 USER 1000
 
 ENV VIKUNJA_SERVICE_ROOTPATH=/app/vikunja/
-ENV VIKUNJA_DATABASE_PATH=/db/vikunja.db
 
 # Mitigates CVE-2026-98432 (kernel IPv4 TCP use-after-free) by disabling MPTCP
 # on Vikunja's listen sockets. Remove once host kernels are patched.
