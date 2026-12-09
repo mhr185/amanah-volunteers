@@ -1,12 +1,18 @@
 # syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+
+# ---- Stage 1: build the frontend ---- #
+# syntax pins the dockerfile build version to a specific version so there is consitency in rebuilds. The node alpine image is also pinned to a specific version to ensure build consistency.
 FROM --platform=$BUILDPLATFORM node:24.21.0-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS frontendbuilder
 
+# TODO
 WORKDIR /build
 
 ENV PNPM_CACHE_FOLDER=.cache/pnpm/
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV CYPRESS_INSTALL_BINARY=0
 
+# Copy just the package.json and lockfile to cache just the dependencies, this way we don't have to re-install all dependencies if they haven't changed
+# Then copy the rest of the frontend source code and build it. #TODO why done in two parts
 COPY app/frontend/pnpm-lock.yaml app/frontend/package.json app/frontend/pnpm-workspace.yaml ./
 RUN npm install -g corepack && corepack enable && \
     pnpm install --frozen-lockfile
@@ -14,6 +20,8 @@ COPY app/frontend/ ./
 ARG RELEASE_VERSION=dev
 RUN echo "{\"VERSION\": \"${RELEASE_VERSION/-g/-}\"}" > src/version.json && pnpm run build
 
+# ---- Stage 2: build the API ---- #
+# go-1.27.x is pinned to a specific version to ensure build consistency.
 FROM --platform=$BUILDPLATFORM ghcr.io/techknowlogick/xgo:go-1.27.x@sha256:7d5cab968132bf21285686bde17e902e0af080a16d08b439deb7265b276ac6f9 AS apibuilder
 
 RUN go install github.com/magefile/mage@v1.17.2 && \
