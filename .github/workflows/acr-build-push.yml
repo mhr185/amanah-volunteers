@@ -18,6 +18,12 @@ jobs:
         uses: actions/checkout@v7
         with: 
           fetch-depth: 0
+
+      - name: Docker Metadata Action
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.ACR_NAME }}.azurecr.io/dev/amanah      
             
       - name: Azure login (OIDC)
         uses: azure/login@v3
@@ -39,3 +45,11 @@ jobs:
           registry: ${{ secrets.ACR_NAME }}.azurecr.io
           username: 00000000-0000-0000-0000-000000000000
           password: ${{ steps.acr-token.outputs.token }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile  
+          push: true
+          tags: ${{ secrets.ACR_NAME }}.azurecr.io/dev/amanah:${{sha256(github.sha)}}
