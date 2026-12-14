@@ -1,6 +1,9 @@
-name: OIDC test
+name: CI Build & Push to ACR
 
 on:
+  push:
+    branches:
+      - main  
   workflow_dispatch:
 
 permissions:
@@ -8,18 +11,31 @@ permissions:
   contents: read
 
 jobs:
-  login:
+  docker:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with: 
+          fetch-depth: 0
+            
       - name: Azure login (OIDC)
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Who am I?
-        run: az account show --query "{user:user.name, type:user.type, sub:name}" -o table
-
-      - name: Can I reach ACR?
-        run: az acr login --name amanahreg
+      - name: Get ACR access token
+        id: acr-token
+        run: |
+          ACR_TOKEN=$(az acr login --name ${{ secrets.ACR_NAME }} --expose-token --output tsv --query accessToken)
+          echo "::add-mask::$ACR_TOKEN" # mask the token in workflow logs
+          echo "token=$ACR_TOKEN" >> "$GITHUB_OUTPUT"
+      
+      - name: Login to ACR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ secrets.ACR_NAME }}.azurecr.io
+          username: 00000000-0000-0000-0000-000000000000
+          password: ${{ steps.acr-token.outputs.token }}
