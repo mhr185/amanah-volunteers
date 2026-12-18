@@ -8,3 +8,17 @@
 ls .git
 /app/Dockerfile
 /app/.dockerignore
+
+app/files/
+app/dist/
+app/logs/
+app/docs/
+app/.devenv/
+app/.direnv/
+app/.idea/
+
+app/docker-manifest.tmpl
+app/docker-manifest-unstable.tmpl
+app/*.db
+app/*.zip
+
