@@ -13,7 +13,7 @@ ENV RELEASE_VERSION=$RELEASE_VERSION
 RUN go install github.com/magefile/mage@v1.17.2 && \
    RELEASE_VERSION=${RELEASE_VERSION} mage build
 
-RUN mkdir -p /files \
+RUN mkdir -p files && \
     chown 1000 files 
       
 ENTRYPOINT [ "/app/vikunja" ]
