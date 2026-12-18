@@ -1,10 +1,10 @@
 # Frontend
-/frontend/node_modules/
-/frontend/.direnv
-/frontend/dist
+/app/frontend/node_modules/
+/app/frontend/.direnv
+/app/frontend/dist
 
 .env
 .github
-.git
-Dockerfile
-.dockerignore
+ls .git
+/app/Dockerfile
+/app/.dockerignore
