@@ -10,6 +10,7 @@ app/files/
 app/config.yml
 app/vikunja/*.db-*
 LICENSE
+files
 
 # Secrets
 .env
