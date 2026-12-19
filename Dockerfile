@@ -8,13 +8,16 @@ COPY /app/frontend /build/frontend
 WORKDIR /build/frontend
 RUN pnpm run build
 
+FROM scratch AS frontendcache
+COPY --from=frontendbuilder /build/frontend/dist dist
+
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS apibuilder
 WORKDIR /app  
 RUN go install github.com/magefile/mage@v1.17.2
 COPY /app/go.mod /app/go.sum ./
 RUN go mod download
 COPY /app ./
-COPY --from=frontendbuilder /build/frontend/dist /app/frontend/dist
+COPY --from=frontendcache /dist /app/frontend/dist
 ARG RELEASE_VERSION
 ENV RELEASE_VERSION=$RELEASE_VERSION 
 RUN mage build
