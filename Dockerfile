@@ -19,8 +19,10 @@ RUN RELEASE_VERSION=${RELEASE_VERSION} mage build
 RUN mkdir -p files 
     
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runner
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates tzdata && \
+    rm -rf /var/lib/apt/lists/*
 WORKDIR /app/vikunja
-
 COPY --from=apibuilder --chown=1000:1000 --chmod=700 app/files /app/vikunja/files
 COPY --from=apibuilder app/vikunja vikunja
 ENTRYPOINT [ "/app/vikunja/vikunja" ]
