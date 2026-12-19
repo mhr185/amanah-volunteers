@@ -1,6 +1,6 @@
 services:
   app:
-    image: amanahreg.azurecr.io/dev/amanah:fbbf52a
+    image: amanah:dev
     container_name: amanah-dev-compose
     ports: 
       - 3456:3456
@@ -10,6 +10,8 @@ services:
       VIKUNJA_DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
       VIKUNJA_DATABASE_USER: ${POSTGRES_USER}
       VIKUNJA_DATABASE_DATABASE: ${POSTGRES_DB} 
+    volumes:
+      - ./files:/app/vikunja/files
     depends_on:
       db:
         condition: service_healthy
