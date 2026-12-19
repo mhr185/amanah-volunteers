@@ -20,9 +20,9 @@ RUN mkdir -p files
     
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runner
 WORKDIR /app/vikunja
-COPY --from=api --chown=1000:1000 --chmod=700 app/frontend /app/vikunja/frontend
+
 COPY --from=api --chown=1000:1000 --chmod=700 app/files /app/vikunja/files
-COPY --from=api app/vikunja /app/vikunja/
+COPY --from=api app/vikunja vikunja
 ENTRYPOINT [ "/app/vikunja/vikunja" ]
 EXPOSE 3456
 USER 1000
