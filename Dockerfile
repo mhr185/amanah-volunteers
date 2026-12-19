@@ -11,6 +11,8 @@ RUN pnpm run build
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS apibuilder
 WORKDIR /app  
 RUN go install github.com/magefile/mage@v1.17.2
+COPY /app/go.mod /app/go.sum ./
+RUN go mod download
 COPY /app ./
 COPY --from=frontendbuilder /build/frontend/dist /app/frontend/dist
 ARG RELEASE_VERSION
