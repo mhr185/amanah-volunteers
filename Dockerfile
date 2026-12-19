@@ -9,13 +9,13 @@ WORKDIR /build/frontend
 RUN pnpm run build
 
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS apibuilder
-WORKDIR /app
-COPY /app ./
-ARG RELEASE_VERSION
-ENV RELEASE_VERSION=$RELEASE_VERSION   
+WORKDIR /app  
 RUN go install github.com/magefile/mage@v1.17.2
+COPY /app ./
 COPY --from=frontendbuilder /build/frontend/dist /app/frontend/dist
-RUN RELEASE_VERSION=${RELEASE_VERSION} mage build
+ARG RELEASE_VERSION
+ENV RELEASE_VERSION=$RELEASE_VERSION 
+RUN mage build
 RUN mkdir -p files 
     
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runner
