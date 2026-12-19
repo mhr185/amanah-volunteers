@@ -1,6 +1,6 @@
 services:
   app:
-    image: amanah:dev
+    image: amanahreg.azurecr.io/dev/amanah:18d174f
     container_name: amanah-dev-compose
     ports: 
       - 3456:3456
