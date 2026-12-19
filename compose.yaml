@@ -1,6 +1,6 @@
 services:
   app:
-    image: amanahreg.azurecr.io/dev/amanah:18d174f
+    image: amanah:dev
     container_name: amanah-dev-compose
     ports: 
       - 3456:3456
@@ -10,6 +10,11 @@ services:
       VIKUNJA_DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
       VIKUNJA_DATABASE_USER: ${POSTGRES_USER}
       VIKUNJA_DATABASE_DATABASE: ${POSTGRES_DB} 
+      VIKUNJA_REDIS_ENABLED: 1
+      VIKUNJA_REDIS_HOST: 'redis:6379'
+      VIKUNJA_CACHE_ENABLED: 1
+      VIKUNJA_CACHE_TYPE: redis
+      VIKUNJA_KEYVALUE_TYPE: redis
     volumes:
       - ./files:/app/vikunja/files
     depends_on:
@@ -32,6 +37,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - amanah-network-compose
+
+  redis:
+    image: redis:8.8.6@sha256:ef1f11f58200523aa62f1838b1e8021d13f3a451dfaafc18623e9ba21008bbf4
+    container_name: amanah-redis-compose
     networks:
       - amanah-network-compose
   
