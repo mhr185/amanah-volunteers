@@ -1,0 +1,43 @@
+services:
+  app:
+    image: amanahreg.azurecr.io/dev/amanah:fbbf52a
+    container_name: amanah-dev-compose
+    ports: 
+      - 3456:3456
+    env_file:
+      - .env
+    environment:
+      VIKUNJA_DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      VIKUNJA_DATABASE_USER: ${POSTGRES_USER}
+      VIKUNJA_DATABASE_DATABASE: ${POSTGRES_DB} 
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - amanah-network-compose
+  
+  db:
+    image: postgres:latest
+    container_name: amanah-db-compose
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER} 
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - amanah-network-compose
+  
+networks:
+  amanah-network-compose:
+    driver: bridge
+
+volumes:
+  pgdata:
+    external: true
+    name: amanah-pgdata
