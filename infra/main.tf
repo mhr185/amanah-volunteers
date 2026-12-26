@@ -27,24 +27,3 @@ module "network" {
     agw = "10.1.3.0/24"
   }
 }
-
-moved {
-  from = azurerm_virtual_network.main
-  to   = module.network.azurerm_virtual_network.main
-}
-moved {
-  from = azurerm_subnet.pg
-  to   = module.network.azurerm_subnet.pg
-}
-moved {
-  from = azurerm_subnet.aca
-  to   = module.network.azurerm_subnet.aca
-}
-moved {
-  from = azurerm_subnet.pe
-  to   = module.network.azurerm_subnet.pe
-}
-moved {
-  from = azurerm_subnet.agw
-  to   = module.network.azurerm_subnet.agw
-}
