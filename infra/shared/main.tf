@@ -16,3 +16,9 @@ module "acr" {
   tags = local.tags
 }
 
+module "dns" {
+  source = "../modules/dns"
+  dns_zone_name = "labs.hamzahrashid.co.uk"
+  resource_group_name = azurerm_resource_group.shared.name
+  tags = local.tags
+}
