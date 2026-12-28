@@ -14,3 +14,9 @@ variable "tags" {
 variable "container_reg_name" {
   type = string
 }
+
+variable "sku" {
+  description = "Registry SKU: Basic, Standard or Premium"
+  type        = string
+  default     = "Standard"
+}
