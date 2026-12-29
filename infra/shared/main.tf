@@ -9,18 +9,18 @@ resource "azurerm_resource_group" "shared" {
 }
 
 module "acr" {
-  source = "../modules/acr"
-  container_reg_name = "amanahreg"
+  source              = "../modules/acr"
+  container_reg_name  = "amanahreg"
   resource_group_name = azurerm_resource_group.shared.name
-  location = var.location
-  tags = local.tags
+  location            = var.location
+  tags                = local.tags
 }
 
 module "dns" {
-  source = "../modules/dns"
-  dns_zone_name = "labs.hamzahrashid.co.uk"
+  source              = "../modules/dns"
+  dns_zone_name       = "labs.hamzahrashid.co.uk"
   resource_group_name = azurerm_resource_group.shared.name
-  tags = local.tags
+  tags                = local.tags
 }
 
 resource "azurerm_user_assigned_identity" "github_ci" {
