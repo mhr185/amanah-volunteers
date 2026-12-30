@@ -17,3 +17,4 @@ resource "azurerm_user_assigned_identity" "agw" {
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
 }
+
