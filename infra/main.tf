@@ -107,23 +107,3 @@ resource "azurerm_key_vault_secret" "smtp_password" {
   key_vault_id = module.keyvault.key_vault_id
   depends_on   = [module.keyvault]
 }
-
-moved {
-  from = azurerm_key_vault.main
-  to   = module.keyvault.azurerm_key_vault.main
-}
-
-moved {
-  from = random_string.suffix
-  to   = module.keyvault.random_string.suffix
-}
-
-moved {
-  from = azurerm_role_assignment.key_vault_secrets_officer
-  to   = module.keyvault.azurerm_role_assignment.key_vault_secrets_officer
-}
-
-moved {
-  from = azurerm_role_assignment.key_vault_certificates_officer
-  to   = module.keyvault.azurerm_role_assignment.key_vault_certificates_officer
-}
